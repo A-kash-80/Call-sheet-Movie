@@ -1,3 +1,5 @@
+const SHARE_DOMAIN = "https://call-sheet-movie.vercel.app";
+
 export function createShareUrl(sheet) {
     const bytes = new TextEncoder().encode(JSON.stringify(sheet));
     let binary = "";
@@ -5,7 +7,7 @@ export function createShareUrl(sheet) {
         binary += String.fromCharCode(byte);
     });
     const encoded = btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
-    return `${window.location.origin}/share?data=${encoded}`;
+    return `${SHARE_DOMAIN}/share?data=${encoded}`;
 }
 
 export function decodeShareData(value) {
