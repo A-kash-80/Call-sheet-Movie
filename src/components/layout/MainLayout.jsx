@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowUpRight, Clapperboard, FilePlus2, FileText, Menu, MoreHorizontal } from "lucide-react";
 
 export default function MainLayout({ children }) {
     const [menuOpen, setMenuOpen] = useState(false);
+    const location = useLocation();
 
     return (
         <div className="app-shell">
@@ -77,7 +78,9 @@ export default function MainLayout({ children }) {
                         <div className="top-avatar">A</div>
                     </div>
                 </header>
-                {children}
+                <div className="page-transition" key={location.pathname}>
+                    {children}
+                </div>
             </main>
         </div>
     );

@@ -2240,6 +2240,238 @@
     align-items: center;
     gap: 7px;
 }
+
+/* Small, state-driven motion keeps page changes clear without slowing navigation. */
+.page-transition {
+    animation: page-enter 220ms ease-out both;
+}
+@keyframes page-enter {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.side-nav a {
+    position: relative;
+    transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+.side-nav a::before {
+    position: absolute;
+    left: 0;
+    width: 3px;
+    height: 18px;
+    border-radius: 0 3px 3px 0;
+    background: #6256c9;
+    content: "";
+    transform: scaleY(0);
+    transition: transform 180ms ease;
+}
+.side-nav a.active::before {
+    transform: scaleY(1);
+}
+
+.stat-card-link {
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+.sheet-card {
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+.btn:active,
+.btn-ai-import:active,
+.icon-button:active,
+.small-add:active,
+.add-scene:active {
+    transform: scale(0.98);
+}
+
+.field input,
+.cast-row input,
+.time-picker-select.form-select,
+.search-box,
+.ai-source-textarea.form-control {
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+.time-picker-select.form-select:focus {
+    border-color: #a8a0e8;
+    box-shadow: 0 0 0 3px #efedff;
+}
+.search-box:focus-within {
+    border-color: #a8a0e8;
+    box-shadow: 0 0 0 3px #efedff;
+}
+
+.scene-editor {
+    animation: scene-enter 240ms ease-out both;
+    animation-delay: calc(var(--scene-index, 0) * 35ms);
+}
+.scene-editor-removing {
+    pointer-events: none;
+    animation: scene-exit 180ms ease-in both;
+    animation-delay: 0ms;
+}
+@keyframes scene-enter {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scene-exit {
+    to { opacity: 0; transform: translateX(8px) scale(0.99); }
+}
+.scene-blank,
+.cast-empty {
+    animation: section-enter 180ms ease-out both;
+}
+@keyframes section-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.ai-processing {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 14px;
+    padding: 13px 14px;
+    border: 1px solid #e8e5fb;
+    border-radius: 9px;
+    background: linear-gradient(110deg, #faf9ff, #f4f2ff);
+    animation: section-enter 180ms ease-out both;
+}
+.ai-processing-mark {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    border-radius: 10px;
+    background: #eae7ff;
+    color: #6256c9;
+}
+.ai-processing-copy {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+.ai-processing-copy strong {
+    color: #45415f;
+    font-size: 10px;
+}
+.ai-processing-copy small {
+    color: #8c899f;
+    font-size: 9px;
+}
+.ai-processing-spinner {
+    width: 19px;
+    height: 19px;
+    margin-left: auto;
+    flex: none;
+    border: 2px solid #dedaf8;
+    border-top-color: #6256c9;
+    border-radius: 50%;
+    animation: ai-spin 750ms linear infinite;
+}
+@keyframes ai-spin {
+    to { transform: rotate(360deg); }
+}
+.ai-preview {
+    animation: section-enter 200ms ease-out both;
+}
+.ai-preview-scene {
+    animation: scene-enter 240ms ease-out both;
+    animation-delay: calc(var(--scene-index, 0) * 45ms);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.ai-preview-scene:hover {
+    border-color: #dcd8f2;
+    box-shadow: 0 4px 12px #302a650b;
+}
+.ai-import-notice,
+.ai-import-error {
+    animation: notice-enter 200ms ease-out both;
+}
+@keyframes notice-enter {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.btn-ai-import {
+    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.form-error {
+    animation: notice-enter 200ms ease-out both;
+}
+
+/* Hero illustration motion stays on the artwork layers and never changes layout. */
+.clap-illustration {
+    --clap-scale: 1;
+    transform-origin: 50% 78%;
+    animation: clap-float-rock 6.4s ease-in-out infinite;
+}
+.clap-top {
+    transform-origin: 50% 100%;
+    backface-visibility: hidden;
+    animation: clap-hinge 3.8s ease-in-out infinite;
+}
+.orbit-one {
+    animation: orbit-slow-one 58s linear infinite;
+}
+.orbit-two {
+    animation: orbit-slow-two 72s linear infinite;
+}
+.tag-one {
+    animation: badge-float-one 5.6s ease-in-out infinite;
+}
+.tag-two {
+    animation: badge-float-two 6.4s ease-in-out infinite;
+}
+@keyframes clap-float-rock {
+    0%, 100% {
+        transform: scale(var(--clap-scale)) translateY(0) rotate(-8deg);
+    }
+    50% {
+        transform: scale(var(--clap-scale)) translateY(-5px) rotate(-5deg);
+    }
+}
+@keyframes clap-hinge {
+    0%, 100% { transform: rotateX(0deg) skewY(-7deg); }
+    50% { transform: rotateX(-13deg) skewY(-7deg); }
+}
+@keyframes orbit-slow-one {
+    from { transform: rotate(-26deg); }
+    to { transform: rotate(334deg); }
+}
+@keyframes orbit-slow-two {
+    from { transform: rotate(28deg); }
+    to { transform: rotate(388deg); }
+}
+@keyframes badge-float-one {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+@keyframes badge-float-two {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+}
+
+@media (max-width: 600px) {
+    .clap-illustration {
+        --clap-scale: 0.78;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ai-processing-spinner {
+        animation: none;
+        border-top-color: #6256c9;
+    }
+
+    .clap-illustration,
+    .clap-top,
+    .orbit-one,
+    .orbit-two,
+    .tag-one,
+    .tag-two {
+        animation: none !important;
+    }
+}
+
 @media (max-width: 600px) {
     .scene-import-toolbar {
         align-items: flex-start;

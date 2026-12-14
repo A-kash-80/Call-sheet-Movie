@@ -24,13 +24,13 @@ export default function DashboardPage({ sheets, onDelete, all = false, upcomingO
         <div className="page-wrap">
             <PageHeader
                 eyebrow={all ? "LIBRARY" : upcomingOnly ? "UPCOMING" : todayLabel}
-                title={all ? "All call sheets" : upcomingOnly ? "Upcoming shoots" : "Good morning, Akash"}
+                title={all ? "All call sheets" : upcomingOnly ? "Upcoming shoots" : "Your production workspace"}
                 subtitle={
                     upcomingOnly
                         ? "Call sheets scheduled for today or later."
                         : all
                           ? "A complete view of your production schedule."
-                          : "Here’s what’s happening across your productions."
+                          : "Manage your shoots, schedules and cast details all in one place."
                 }
                 action={
                     <Link to="/create" className="btn btn-primary-custom">

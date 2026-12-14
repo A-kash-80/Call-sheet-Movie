@@ -1,18 +1,28 @@
+import { useEffect, useRef, useState } from "react";
 import { Plus, Trash2, Users, X } from "lucide-react";
 import { emptyCast } from "../../utils/callSheetDefaults";
 import TimePicker from "../common/TimePicker";
 
 export default function SceneForm({ scene, index, update, remove }) {
+    const [removing, setRemoving] = useState(false);
+    const removalTimer = useRef(null);
+    useEffect(() => () => window.clearTimeout(removalTimer.current), []);
+
     const set = (key, value) => update({ ...scene, [key]: value });
+    const handleRemove = () => {
+        setRemoving(true);
+        removalTimer.current = window.setTimeout(remove, 180);
+    };
+
     return (
-        <div className="scene-editor">
+        <div className={`scene-editor${removing ? " scene-editor-removing" : ""}`} style={{ "--scene-index": Math.min(index, 6) }}>
             <div className="scene-heading">
                 <div className="scene-number">{String(index + 1).padStart(2, "0")}</div>
                 <div>
                     <strong>Scene {scene.number || index + 1}</strong>
                     <span>Scene details & cast</span>
                 </div>
-                <button type="button" className="icon-button danger-icon" onClick={remove} aria-label="Remove scene">
+                <button type="button" className="icon-button danger-icon" onClick={handleRemove} aria-label="Remove scene" disabled={removing}>
                     <Trash2 size={16} />
                 </button>
             </div>

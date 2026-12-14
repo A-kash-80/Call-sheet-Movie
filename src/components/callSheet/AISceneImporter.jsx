@@ -20,18 +20,27 @@ export default function AISceneImporter({ onImport }) {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const [notice, setNotice] = useState("");
+    const [processingStatus, setProcessingStatus] = useState("");
 
     const generate = async () => {
         setError("");
         setNotice("");
         setScenes([]);
         setLoading(true);
+        setProcessingStatus("Reading your scene list...");
         try {
-            setScenes(await extractScenesFromText(sourceText));
+            // Let the initial status render before the request begins.
+            await new Promise((resolve) =>
+                window.requestAnimationFrame(() => window.requestAnimationFrame(resolve)),
+            );
+            const extractedScenes = await extractScenesFromText(sourceText, setProcessingStatus);
+            setScenes(extractedScenes);
+            setNotice(`${extractedScenes.length} ${extractedScenes.length === 1 ? "scene was" : "scenes were"} generated successfully. Review the details below.`);
         } catch (cause) {
             setError(cause?.message || "We couldn’t read that schedule. Please try again.");
         } finally {
             setLoading(false);
+            setProcessingStatus("");
         }
     };
 
@@ -80,6 +89,17 @@ export default function AISceneImporter({ onImport }) {
                             <div className="ai-source-hint">Numbered lists, bullets, and plain paragraphs are supported.</div>
                             {error && <div className="ai-import-error" role="alert">{error}</div>}
 
+                            {loading && (
+                                <div className="ai-processing" role="status" aria-live="polite">
+                                    <span className="ai-processing-mark" aria-hidden="true"><Sparkles size={17} /></span>
+                                    <span className="ai-processing-copy">
+                                        <strong>{processingStatus}</strong>
+                                        <small>Your schedule is being processed by Gemini AI.</small>
+                                    </span>
+                                    <span className="ai-processing-spinner" aria-hidden="true" />
+                                </div>
+                            )}
+
                             {scenes.length > 0 && (
                                 <section className="ai-preview" aria-live="polite">
                                     <div className="ai-preview-heading">
@@ -90,7 +110,7 @@ export default function AISceneImporter({ onImport }) {
                                     </div>
                                     <div className="ai-preview-list">
                                         {scenes.map((scene, index) => (
-                                            <article className="ai-preview-scene" key={`${index}-${scene.number}`}>
+                                            <article className="ai-preview-scene" key={`${index}-${scene.number}`} style={{ "--scene-index": index }}>
                                                 <div className="ai-preview-scene-head">
                                                     <strong>Scene {scene.number || index + 1}</strong>
                                                     <span><Clapperboard size={13} /> {formatTime(scene.time)}</span>
