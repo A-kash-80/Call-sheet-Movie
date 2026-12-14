@@ -1,20 +1,11 @@
 import { Link } from "react-router-dom";
-import {
-    ArrowLeft,
-    ArrowUpRight,
-    CalendarDays,
-    Clapperboard,
-    Clock3,
-    MapPin,
-    Printer,
-} from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CalendarDays, Clapperboard, Clock3, MapPin, Printer } from "lucide-react";
 import CallSheetActions from "./CallSheetActions";
 import { formatDate, formatTime } from "../../utils/dateFormatter";
 import NotFoundPage from "../../pages/NotFoundPage";
 
 export default function CallSheetPreview({ sheet, shared = false }) {
-    if (!sheet)
-        return <NotFoundPage text="This call sheet could not be found." />;
+    if (!sheet) return <NotFoundPage text="This call sheet could not be found." />;
     return (
         <div className="document-wrap">
             <div className="document-actions screen-only">
@@ -30,19 +21,12 @@ export default function CallSheetPreview({ sheet, shared = false }) {
                 )}
                 <div>
                     {!shared && (
-                        <Link
-                            className="btn btn-quiet"
-                            to={`/edit/${sheet.id}`}
-                        >
+                        <Link className="btn btn-quiet" to={`/edit/${sheet.id}`}>
                             Edit sheet
                         </Link>
                     )}
                     <CallSheetActions sheet={sheet} />
-                    <button
-                        type="button"
-                        className="btn btn-primary-custom"
-                        onClick={() => window.print()}
-                    >
+                    <button type="button" className="btn btn-primary-custom" onClick={() => window.print()}>
                         <Printer size={15} /> Print / PDF
                     </button>
                 </div>
@@ -55,22 +39,16 @@ export default function CallSheetPreview({ sheet, shared = false }) {
                         </span>{" "}
                         CALLSHEET
                     </div>
-                    <span className="doc-date-label">
-                        DAILY PRODUCTION SCHEDULE
-                    </span>
+                    <span className="doc-date-label">DAILY PRODUCTION SCHEDULE</span>
                 </div>
                 <div className="doc-title-block">
                     <div>
-                        <span className="doc-kicker">
-                            PRODUCTION CALL SHEET
-                        </span>
+                        <span className="doc-kicker">PRODUCTION CALL SHEET</span>
                         <h1>{sheet.productionName}</h1>
                     </div>
                     <div className="doc-day-mark">
                         <span>SHOOT DAY</span>
-                        <strong>
-                            {formatDate(sheet.date, { day: "2-digit" })}
-                        </strong>
+                        <strong>{formatDate(sheet.date, { day: "2-digit" })}</strong>
                         <small>
                             {formatDate(sheet.date, {
                                 month: "long",
@@ -122,9 +100,7 @@ export default function CallSheetPreview({ sheet, shared = false }) {
                                 {sheet.scenes.map((scene, index) => (
                                     <tr key={scene.id || index}>
                                         <td>
-                                            <strong className="scene-badge">
-                                                {scene.number || index + 1}
-                                            </strong>
+                                            <strong className="scene-badge">{scene.number || index + 1}</strong>
                                         </td>
                                         <td>{scene.description}</td>
                                         <td>
@@ -136,32 +112,18 @@ export default function CallSheetPreview({ sheet, shared = false }) {
                                         <td>
                                             {scene.cast?.length ? (
                                                 scene.cast.map((c, i) => (
-                                                    <div
-                                                        className="cast-document"
-                                                        key={c.id || i}
-                                                    >
-                                                        <strong>
-                                                            {c.name ||
-                                                                "Cast member"}
-                                                        </strong>
-                                                        <span>
-                                                            {c.character ||
-                                                                "Character TBD"}
-                                                        </span>
+                                                    <div className="cast-document" key={c.id || i}>
+                                                        <strong>{c.name || "Cast member"}</strong>
+                                                        <span>{c.character || "Character TBD"}</span>
                                                         {c.callTime && (
                                                             <small className="cast-call">
-                                                                Call{" "}
-                                                                {formatTime(
-                                                                    c.callTime,
-                                                                )}
+                                                                Call {formatTime(c.callTime)}
                                                             </small>
                                                         )}
                                                     </div>
                                                 ))
                                             ) : (
-                                                <span className="muted">
-                                                    No cast assigned
-                                                </span>
+                                                <span className="muted">No cast assigned</span>
                                             )}
                                         </td>
                                     </tr>
@@ -175,9 +137,7 @@ export default function CallSheetPreview({ sheet, shared = false }) {
                         <span className="footer-star">✳</span>
                         <span>
                             <strong>Have a great shoot.</strong>
-                            <small>
-                                Please arrive camera ready at your call time.
-                            </small>
+                            <small>Please arrive camera ready at your call time.</small>
                         </span>
                     </div>
                     <span>

@@ -9,9 +9,7 @@ export function formatDate(
 ) {
     if (!value) return "Date not set";
     const date = new Date(`${value}T12:00:00`);
-    return Number.isNaN(date.getTime())
-        ? value
-        : new Intl.DateTimeFormat("en-US", options).format(date);
+    return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat("en-US", options).format(date);
 }
 
 export function formatTime(value) {

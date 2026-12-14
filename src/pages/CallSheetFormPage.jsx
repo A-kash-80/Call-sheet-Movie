@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Check, Clapperboard, FileText, Plus } from "lucide-react";
 import PageHeader from "../components/common/PageHeader";
 import SceneForm from "../components/callSheet/SceneForm";
+import AISceneImporter from "../components/callSheet/AISceneImporter";
 import TimePicker from "../components/common/TimePicker";
 import { emptySheet, emptyScene } from "../utils/callSheetDefaults";
 import NotFoundPage from "./NotFoundPage";
@@ -170,6 +171,28 @@ export default function CallSheetFormPage({ sheet, onSave, editing = false }) {
                         <span className="step-label">
                             02 <span>/ 02</span>
                         </span>
+                    </div>
+                    <div className="scene-import-toolbar">
+                        <p>Start with a blank scene or import a schedule you already have.</p>
+                        <AISceneImporter
+                            onImport={(importedScenes) =>
+                                set("scenes", [
+                                    ...data.scenes,
+                                    ...importedScenes.map((scene) => ({
+                                        id: crypto.randomUUID(),
+                                        number: scene.number,
+                                        description: scene.description,
+                                        time: scene.time,
+                                        cast: scene.cast.map((member) => ({
+                                            id: crypto.randomUUID(),
+                                            name: member.name,
+                                            character: member.character,
+                                            callTime: member.callTime,
+                                        })),
+                                    })),
+                                ])
+                            }
+                        />
                     </div>
                     {data.scenes.length ? (
                         <div className="scene-list">

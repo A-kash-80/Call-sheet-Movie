@@ -1,11 +1,5 @@
 import { Link } from "react-router-dom";
-import {
-    ArrowUpRight,
-    CalendarDays,
-    Clapperboard,
-    MapPin,
-    MoreHorizontal,
-} from "lucide-react";
+import { ArrowUpRight, CalendarDays, Clapperboard, MapPin, MoreHorizontal } from "lucide-react";
 import { formatDate, formatTime } from "../../utils/dateFormatter";
 
 export default function CallSheetCard({ sheet, onDelete }) {
@@ -15,12 +9,7 @@ export default function CallSheetCard({ sheet, onDelete }) {
                 <div className="production-symbol">
                     <Clapperboard size={19} />
                 </div>
-                <button
-                    type="button"
-                    className="icon-button more-button"
-                    onClick={onDelete}
-                    aria-label="Delete call sheet"
-                >
+                <button type="button" className="icon-button more-button" onClick={onDelete} aria-label="Delete call sheet">
                     <MoreHorizontal size={18} />
                 </button>
             </div>
@@ -41,9 +30,7 @@ export default function CallSheetCard({ sheet, onDelete }) {
                     <span className="meta-label">GENERAL CALL</span>
                     <strong>{formatTime(sheet.callTime)}</strong>
                 </div>
-                <span className="scene-count">
-                    {sheet.scenes.length} scenes
-                </span>
+                <span className="scene-count">{sheet.scenes.length} scenes</span>
             </div>
             <div className="card-actions">
                 <Link to={`/view/${sheet.id}`} className="btn btn-dark-soft">

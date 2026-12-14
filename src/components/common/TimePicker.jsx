@@ -3,7 +3,6 @@ import { useState } from "react";
 function getTimeParts(value) {
     if (!value) return { hour: "", minute: "", period: "" };
 
-    // Call sheets store times as HH:mm, then display them in 12-hour format.
     const [hours, minutes] = value.split(":").map(Number);
     if (!Number.isInteger(hours) || !Number.isInteger(minutes)) {
         return { hour: "", minute: "", period: "" };
@@ -16,23 +15,14 @@ function getTimeParts(value) {
     };
 }
 
-export default function TimePicker({
-    value,
-    onChange,
-    label,
-    required = false,
-}) {
+export default function TimePicker({ value, onChange, label, required = false }) {
     const [timeParts, setTimeParts] = useState(() => getTimeParts(value));
 
     function updateTime(part, nextValue) {
         const updatedParts = { ...timeParts, [part]: nextValue };
         setTimeParts(updatedParts);
 
-        if (
-            !updatedParts.hour ||
-            !updatedParts.minute ||
-            !updatedParts.period
-        ) {
+        if (!updatedParts.hour || !updatedParts.minute || !updatedParts.period) {
             onChange("");
             return;
         }
@@ -52,9 +42,7 @@ export default function TimePicker({
                 required={required}
             >
                 <option value="">HH</option>
-                {Array.from({ length: 12 }, (_, index) =>
-                    String(index + 1),
-                ).map((hour) => (
+                {Array.from({ length: 12 }, (_, index) => String(index + 1)).map((hour) => (
                     <option key={hour} value={hour}>
                         {hour}
                     </option>
@@ -71,9 +59,7 @@ export default function TimePicker({
                 required={required}
             >
                 <option value="">MM</option>
-                {Array.from({ length: 60 }, (_, index) =>
-                    String(index).padStart(2, "0"),
-                ).map((minute) => (
+                {Array.from({ length: 60 }, (_, index) => String(index).padStart(2, "0")).map((minute) => (
                     <option key={minute} value={minute}>
                         {minute}
                     </option>

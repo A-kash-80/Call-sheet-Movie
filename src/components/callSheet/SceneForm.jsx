@@ -7,19 +7,12 @@ export default function SceneForm({ scene, index, update, remove }) {
     return (
         <div className="scene-editor">
             <div className="scene-heading">
-                <div className="scene-number">
-                    {String(index + 1).padStart(2, "0")}
-                </div>
+                <div className="scene-number">{String(index + 1).padStart(2, "0")}</div>
                 <div>
                     <strong>Scene {scene.number || index + 1}</strong>
                     <span>Scene details & cast</span>
                 </div>
-                <button
-                    type="button"
-                    className="icon-button danger-icon"
-                    onClick={remove}
-                    aria-label="Remove scene"
-                >
+                <button type="button" className="icon-button danger-icon" onClick={remove} aria-label="Remove scene">
                     <Trash2 size={16} />
                 </button>
             </div>
@@ -59,26 +52,16 @@ export default function SceneForm({ scene, index, update, remove }) {
                         <strong>Cast members</strong>
                         <span>{scene.cast.length}</span>
                     </div>
-                    <button
-                        type="button"
-                        className="small-add"
-                        onClick={() =>
-                            set("cast", [...scene.cast, emptyCast()])
-                        }
-                    >
+                    <button type="button" className="small-add" onClick={() => set("cast", [...scene.cast, emptyCast()])}>
                         <Plus size={14} /> Add cast
                     </button>
                 </div>
                 {scene.cast.length === 0 ? (
-                    <div className="cast-empty">
-                        No cast assigned to this scene yet.
-                    </div>
+                    <div className="cast-empty">No cast assigned to this scene yet.</div>
                 ) : (
                     scene.cast.map((member, castIndex) => (
                         <div className="cast-row" key={member.id}>
-                            <span className="cast-index">
-                                {String(castIndex + 1).padStart(2, "0")}
-                            </span>
+                            <span className="cast-index">{String(castIndex + 1).padStart(2, "0")}</span>
                             <input
                                 aria-label="Cast name"
                                 placeholder="Cast name"
@@ -86,11 +69,7 @@ export default function SceneForm({ scene, index, update, remove }) {
                                 onChange={(e) =>
                                     set(
                                         "cast",
-                                        scene.cast.map((c) =>
-                                            c.id === member.id
-                                                ? { ...c, name: e.target.value }
-                                                : c,
-                                        ),
+                                        scene.cast.map((c) => (c.id === member.id ? { ...c, name: e.target.value } : c)),
                                     )
                                 }
                             />
@@ -136,9 +115,7 @@ export default function SceneForm({ scene, index, update, remove }) {
                                 onClick={() =>
                                     set(
                                         "cast",
-                                        scene.cast.filter(
-                                            (c) => c.id !== member.id,
-                                        ),
+                                        scene.cast.filter((c) => c.id !== member.id),
                                     )
                                 }
                                 aria-label="Remove cast member"
