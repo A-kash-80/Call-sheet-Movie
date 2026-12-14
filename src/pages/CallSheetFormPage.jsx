@@ -176,21 +176,24 @@ export default function CallSheetFormPage({ sheet, onSave, editing = false }) {
                         <p>Start with a blank scene or import a schedule you already have.</p>
                         <AISceneImporter
                             onImport={(importedScenes) =>
-                                set("scenes", [
-                                    ...data.scenes,
-                                    ...importedScenes.map((scene) => ({
-                                        id: crypto.randomUUID(),
-                                        number: scene.number,
-                                        description: scene.description,
-                                        time: scene.time,
-                                        cast: scene.cast.map((member) => ({
-                                            id: crypto.randomUUID(),
-                                            name: member.name,
-                                            character: member.character,
-                                            callTime: member.callTime,
+                                setData((current) => ({
+                                    ...current,
+                                    scenes: [
+                                        ...current.scenes,
+                                        ...importedScenes.map((scene) => ({
+                                            id: scene.id,
+                                            number: scene.number,
+                                            description: scene.description,
+                                            time: scene.time,
+                                            cast: scene.cast.map((member) => ({
+                                                id: member.id,
+                                                name: member.name,
+                                                character: member.character,
+                                                callTime: member.callTime,
+                                            })),
                                         })),
-                                    })),
-                                ])
+                                    ],
+                                }))
                             }
                         />
                     </div>

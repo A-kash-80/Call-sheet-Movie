@@ -2130,6 +2130,19 @@
     color: #9998a7;
     font-size: 9px;
 }
+.ai-source-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.ai-source-counter {
+    margin-top: 6px;
+    color: #89879c;
+    font-size: 9px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
 .ai-import-error,
 .ai-import-notice {
     margin-top: 12px;

@@ -1,6 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
-import { getAI, getGenerativeModel, GoogleAIBackend } from "firebase/ai";
+import { getAI, GoogleAIBackend } from "firebase/ai";
 // Firebase configuration
 const firebaseConfig = {
     apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -30,10 +30,5 @@ const ai = getAI(app, {
     backend: new GoogleAIBackend()
 });
 
-// Initialize Gemini model
-const model = getGenerativeModel(ai, {
-    model: "gemini-3.8-flash"
-});
-
-export { app, appCheck, ai, model };
+export { app, appCheck, ai };
 export default app;
