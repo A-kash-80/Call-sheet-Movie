@@ -3,7 +3,7 @@ import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-ch
 import { getAI, getGenerativeModel, GoogleAIBackend } from "firebase/ai";
 // Firebase configuration
 const firebaseConfig = {
-    apiKey: "AIzaSyAl9romsiUWt9cUGBfrAxp8jNmCW2nt1Ss",
+    apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
     authDomain: "callsheet-ai-73d95.firebaseapp.com",
     projectId: "callsheet-ai-73d95",
     storageBucket: "callsheet-ai-73d95.firebasestorage.app",
